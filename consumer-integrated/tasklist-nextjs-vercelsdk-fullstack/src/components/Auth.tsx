@@ -3,7 +3,7 @@
 import React from 'react';
 import { StytchLogin, IdentityProvider as BaseIdentityProvider, useStytch, useStytchUser } from '@stytch/nextjs';
 import { useEffect, useMemo } from 'react';
-import { Products, StytchEvent, StytchLoginConfig } from '@stytch/vanilla-js';
+import { Products, StytchLoginConfig } from '@stytch/vanilla-js';
 import { useRouter } from 'next/navigation';
 import { AppRouterInstance } from 'next/dist/shared/lib/app-router-context.shared-runtime';
 
@@ -41,14 +41,15 @@ export const withLoginRequired = (Component: React.FC) => {
  * Behavior:
  * - Checks for a `returnTo` entry in local storage to determine the redirection target.
  * - If `returnTo` exists, clears its value from local storage and navigates to the specified URL.
- * - If `returnTo` does not exist, redirects the user to the default '/apikey' location.
+ * - If `returnTo` does not exist, redirects the user to the default '/tasks' location.
  */
 const onLoginComplete = (router: AppRouterInstance) => {
   const returnTo = localStorage.getItem('returnTo');
   if (returnTo) {
+    localStorage.removeItem('returnTo');
     router.push(returnTo);
   } else {
-    router.push('/todos');
+    router.push('/tasks');
   }
 };
 
@@ -59,7 +60,6 @@ const onLoginComplete = (router: AppRouterInstance) => {
  * https://stytch.com/docs/sdks/javascript-sdk#ui-configs.
  */
 export const Login = () => {
-  const router = useRouter();
   const loginConfig = useMemo<StytchLoginConfig>(
     () => ({
       products: [Products.passwords],
@@ -71,12 +71,8 @@ export const Login = () => {
     [],
   );
 
-  const handleOnLoginComplete = (evt: StytchEvent) => {
-    if (evt.type !== 'AUTHENTICATE_FLOW_COMPLETE') return;
-    onLoginComplete(router);
-  };
-
-  return <StytchLogin config={loginConfig} callbacks={{ onEvent: handleOnLoginComplete }} />;
+  // LoginPage redirects after the SDK establishes the session.
+  return <StytchLogin config={loginConfig} />;
 };
 
 /**
