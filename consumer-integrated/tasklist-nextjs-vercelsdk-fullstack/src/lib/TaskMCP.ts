@@ -32,7 +32,7 @@ export const initializeMCPServer = (server: McpServer) => {
     content: [
       {
         type: 'text',
-        text: `AuthInfo Contents: ${JSON.stringify(authInfo, null, 2)}`,
+        text: `AuthInfo Contents: ${JSON.stringify(authInfo ? { ...authInfo, token: '[redacted]' } : undefined, null, 2)}`,
       },
     ],
   }));
