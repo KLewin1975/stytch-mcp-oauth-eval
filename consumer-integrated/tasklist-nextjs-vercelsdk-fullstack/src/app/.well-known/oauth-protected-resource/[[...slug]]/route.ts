@@ -8,9 +8,9 @@ import { NextRequest, NextResponse } from 'next/server';
 // of the expected .well-known/oauth-protected-resource/route.ts
 export async function GET(req: NextRequest) {
   const response = NextResponse.json({
-    resource: new URL(req.url).origin,
+    resource: new URL('/mcp', process.env.RENDER_EXTERNAL_URL ?? req.url).href,
     authorization_servers: [process.env.STYTCH_DOMAIN],
-    scopes_supported: ['openid', 'email', 'profile'],
+    scopes_supported: ['openid', 'email', 'profile', 'offline_access'],
   });
 
   response.headers.set('Access-Control-Allow-Origin', '*');
