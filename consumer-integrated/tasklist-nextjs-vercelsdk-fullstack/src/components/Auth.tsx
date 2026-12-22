@@ -3,7 +3,7 @@
 import React from 'react';
 import { StytchLogin, IdentityProvider as BaseIdentityProvider, useStytch, useStytchUser } from '@stytch/nextjs';
 import { useEffect, useMemo } from 'react';
-import { OAuthProviders, OTPMethods, Products, StytchEvent, StytchLoginConfig } from '@stytch/vanilla-js';
+import { Products, StytchEvent, StytchLoginConfig } from '@stytch/vanilla-js';
 import { useRouter } from 'next/navigation';
 import { AppRouterInstance } from 'next/dist/shared/lib/app-router-context.shared-runtime';
 
@@ -62,15 +62,10 @@ export const Login = () => {
   const router = useRouter();
   const loginConfig = useMemo<StytchLoginConfig>(
     () => ({
-      products: [Products.otp, Products.oauth],
-      otpOptions: {
-        expirationMinutes: 10,
-        methods: [OTPMethods.Email],
-      },
-      oauthOptions: {
-        providers: [{ type: OAuthProviders.Google }],
-        loginRedirectURL: window.location.origin + '/authenticate',
-        signupRedirectURL: window.location.origin + '/authenticate',
+      products: [Products.passwords],
+      passwordOptions: {
+        loginRedirectURL: window.location.origin + '/',
+        resetPasswordRedirectURL: window.location.origin + '/',
       },
     }),
     [],
