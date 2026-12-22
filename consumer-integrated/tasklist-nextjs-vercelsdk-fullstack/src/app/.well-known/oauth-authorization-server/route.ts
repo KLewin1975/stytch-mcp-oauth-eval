@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 export async function GET(req: NextRequest) {
-  const baseUrl = new URL(req.url).origin;
+  const baseUrl = new URL(process.env.RENDER_EXTERNAL_URL ?? req.url).origin;
   const authDomain = process.env.STYTCH_DOMAIN;
 
   const response = NextResponse.json({
@@ -9,7 +9,7 @@ export async function GET(req: NextRequest) {
     authorization_endpoint: `${baseUrl}/oauth/authorize`,
     token_endpoint: `${authDomain}/v1/oauth2/token`,
     registration_endpoint: `${authDomain}/v1/oauth2/register`,
-    scopes_supported: ['openid', 'email', 'profile'],
+    scopes_supported: ['openid', 'email', 'profile', 'offline_access'],
     response_types_supported: ['code'],
     response_modes_supported: ['query'],
     grant_types_supported: ['authorization_code', 'refresh_token'],
